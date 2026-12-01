@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Refrigerios, estaciones de café y servicios para eventos de Kasa Victoria.">
+  <title>Refrigerios y eventos | Kasa Victoria</title>
+  <style>
+    .loading #site { visibility: hidden; }
+    .loading body { overflow: hidden; }
+    #entrada { display: none; }
+    .loading #entrada, #entrada.is-leaving { display: grid; }
+  </style>
+  <script>
+    document.documentElement.classList.add('loading');
+    window.eventsLoaderFallback = setTimeout(() => {
+      document.documentElement.classList.remove('loading');
+    }, 5200);
+  </script>
+  <link rel="stylesheet" href="static/eventos/eventos.css">
+  <script src="static/eventos/eventos.js" defer></script>
+</head>
+<body>
+  <div id="entrada" class="loader" aria-hidden="true">
+    <div class="loader-mark"><i></i><i></i></div>
+    <span>Kasa Victoria</span>
+  </div>
+
+  <div id="site">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <div class="announcement" id="inicio">
+      <p>Refrigerios y café para tus eventos. <a href="#cotizar">Solicita una cotización</a></p>
+    </div>
+    <header class="header">
+      <div class="shell header-inner">
+        <a class="brand" href="#inicio" aria-label="Kasa Victoria, inicio de eventos">
+          <img src="../logo.png" alt="" width="800" height="533">
+        </a>
+        <nav aria-label="Servicios">
+          <a href="#refrigerios">Refrigerios</a>
+          <a href="#cafe">Estaciones de café</a>
+          <a href="#compromiso">Nuestro compromiso</a>
+        </nav>
+        <a class="button button-light header-quote" href="#cotizar">Cotizar mi evento</a>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="label">Refrigerios y eventos</p>
+          <h1 id="hero-title">Pensados y empacados <em>con amor.</em></h1>
+          <p>Refrigerios, estaciones de café y detalles para tus eventos.</p>
+          <div class="actions">
+            <a class="button button-light" href="#cotizar">Cotizar mi evento</a>
+            <a class="button button-outline" href="#refrigerios">Ver refrigerios</a>
+          </div>
+        </div>
+        <img class="hero-image" src="../08d89b6b-57e4-4aab-b690-e2baa97e10cc.png" alt="Caja de refrigerio abierta con pan, vegetales y repostería" width="1360" height="768" fetchpriority="high">
+      </section>
+
+      <section id="refrigerios" class="section shell" aria-labelledby="snacks-title">
+        <div class="section-heading">
+          <div>
+            <p class="label">Refrigerios</p>
+            <h2 id="snacks-title" data-reveal>Algo rico para<br> cada encuentro.</h2>
+          </div>
+          <p>Explora las opciones y consulta qué podemos preparar para tu evento.</p>
+        </div>
+        <div class="snacks" id="snacks-track" role="region" aria-label="Opciones de refrigerios" tabindex="0">
+          <article class="snack">
+            <img src="../images/ref_variados.png" alt="Croissant y tartaleta de frutas en una caja de papel" width="1024" height="1024" loading="lazy">
+            <h3>Refrigerios variados</h3>
+            <p>Opciones para compartir en reuniones, celebraciones y pausas de trabajo.</p>
+            <a class="text-link" href="#cotizar" data-service="variados">Consultar refrigerios variados</a>
+          </article>
+          <article class="snack">
+            <img src="../images/ref_saludable.png" alt="Ensalada en un empaque individual con cubiertos de madera" width="1024" height="1024" loading="lazy">
+            <h3>Cajas saludables</h3>
+            <p>Una alternativa fresca en presentación individual para tus invitados.</p>
+            <a class="text-link" href="#cotizar" data-service="saludables">Consultar cajas saludables</a>
+          </article>
+        </div>
+        <div class="snack-controls" id="snack-controls" hidden>
+          <button type="button" id="snack-prev" aria-label="Refrigerio anterior" aria-controls="snacks-track" aria-disabled="true"><span aria-hidden="true">←</span></button>
+          <button type="button" id="snack-next" aria-label="Siguiente refrigerio" aria-controls="snacks-track" aria-disabled="true"><span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <section id="cafe" class="feature feature-coffee" aria-labelledby="coffee-title">
+        <div class="feature-copy">
+          <p class="label">Estaciones de café</p>
+          <h2 id="coffee-title" data-reveal>Una pausa que reúne.</h2>
+          <p>Una estación de café para acompañar las pausas de tu evento corporativo o encuentro.</p>
+          <a class="button button-light" href="#cotizar" data-service="cafe">Cotizar estación de café</a>
+        </div>
+        <div class="coffee-photo">
+          <img src="../Refrigerios%20y%20Eventos%20en%20Kasa%20Victoria.png" alt="Taza de café sobre una mesa de madera" width="1024" height="1536" loading="lazy">
+        </div>
+      </section>
+
+      <section class="section shell extras" aria-labelledby="extras-title">
+        <h2 id="extras-title" data-reveal>Detalles para tu evento.</h2>
+        <div class="extras-list">
+          <article>
+            <h3>Chocolate personalizado</h3>
+            <p>Un detalle para acompañar la celebración. Consulta las opciones de personalización.</p>
+            <a class="text-link" href="#cotizar" data-service="chocolate">Consultar chocolate personalizado</a>
+          </article>
+          <article>
+            <h3>Servicios de aliados</h3>
+            <p>Con nuestros aliados, podemos ofrecerte apoyo de protocolo, personal, merchandising y fotografía.</p>
+            <a class="text-link" href="#cotizar" data-service="aliados">Consultar servicios de aliados</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="compromiso" class="feature feature-care" aria-labelledby="care-title">
+        <img class="care-photo" src="../images/hero.png" alt="Ensalada y sándwich en empaques de papel" width="1024" height="1024" loading="lazy">
+        <div class="feature-copy">
+          <p class="label">Nuestro compromiso</p>
+          <h2 id="care-title" data-reveal>Cuidamos lo que compartimos.</h2>
+          <p>Apoyamos al agro colombiano y a pequeños empresarios. Elegimos empaques sostenibles para presentar los alimentos con el mismo cuidado con que los preparamos.</p>
+        </div>
+      </section>
+
+      <section id="cotizar" class="section shell quote" aria-labelledby="quote-title">
+        <div>
+          <p class="label">Cotización</p>
+          <h2 id="quote-title" data-reveal>Cuéntanos qué estás preparando.</h2>
+          <p>Indica el servicio que te interesa y los datos básicos de tu encuentro.</p>
+        </div>
+        <form id="quote-form">
+          <p class="form-note" id="quote-note">Formulario de prueba. Usa datos ficticios. La solicitud no se envía.</p>
+          <div class="fields">
+            <label>Nombre <input name="nombre" type="text" required></label>
+            <label>Correo electrónico <input name="correo" type="email" required></label>
+            <label>Ciudad <input name="ciudad" type="text" required></label>
+            <label>Número de personas <input name="personas" type="number" min="1" required></label>
+            <label>Fecha aproximada <small>(opcional)</small><input name="fecha" type="date"></label>
+            <label>Servicio
+              <select id="servicio" name="servicio" required>
+                <option value="">Selecciona una opción</option>
+                <option value="variados">Refrigerios variados</option>
+                <option value="saludables">Cajas saludables</option>
+                <option value="cafe">Estaciones de café</option>
+                <option value="chocolate">Chocolate personalizado</option>
+                <option value="aliados">Servicios de aliados</option>
+                <option value="varios">Varios servicios</option>
+              </select>
+            </label>
+          </div>
+          <label>Cuéntanos más <small>(opcional)</small><textarea name="comentario" rows="3"></textarea></label>
+          <button id="quote-submit" class="button button-dark" type="submit" aria-describedby="quote-note" disabled>Probar cotización</button>
+          <p class="form-result" id="quote-result" role="status"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="shell footer-inner">
+        <a class="brand" href="#inicio" aria-label="Kasa Victoria, volver al inicio"><img src="../logo.png" alt="" width="800" height="533" loading="lazy"></a>
+        <a href="https://kasa-victoria-eventos.invitaciones-kv.workers.dev/">Invitaciones digitales</a>
+        <a href="#cotizar">Cotizar mi evento</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

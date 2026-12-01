@@ -1,0 +1,62 @@
+{% extends "eventos/shop_base.html" %}
+{% load static wagtailimages_tags %}
+{% block title %}Refrigerios{% endblock %}
+{% block scripts %}<script src="{% static 'eventos/catalog.js' %}" defer></script>{% endblock %}
+{% block storefront %}
+  <div class="shell shop-toolbar">
+    <form class="shop-search" method="get" action="{% url 'eventos:catalog' %}" role="search">
+      {% if featured %}<input type="hidden" name="vista" value="destacados">{% endif %}
+      <label class="shop-visually-hidden" for="search-products">Buscar refrigerios</label>
+      <input id="search-products" type="search" name="q" value="{{ query }}" placeholder="Buscar refrigerios" maxlength="100">
+      <button class="button button-dark" type="submit">Buscar</button>
+    </form>
+    {% if has_featured or featured %}
+      <nav class="shop-filters" aria-label="Vistas del catálogo">
+        <a href="?{% if query %}q={{ query|urlencode }}{% endif %}"{% if not featured %} aria-current="page"{% endif %}>Todos los refrigerios</a>
+        <a href="?vista=destacados{% if query %}&amp;q={{ query|urlencode }}{% endif %}"{% if featured %} aria-current="page"{% endif %}>Destacados</a>
+      </nav>
+    {% endif %}
+  </div>
+  <section class="shop-banner" aria-labelledby="shop-title">
+    {% if shop_page.hero_image %}{% image shop_page.hero_image width-1440 alt="" fetchpriority="high" %}{% endif %}
+    <div class="shell shop-banner-copy">
+      <h1 id="shop-title">Refrigerios para tu evento</h1>
+      <p>Elige tus favoritos y agrega las cantidades que necesitas.</p>
+    </div>
+  </section>
+{% endblock %}
+{% block content %}
+  <div class="shop-section-heading">
+    <h2>{% if query %}Resultados para «{{ query }}»{% elif featured %}Refrigerios destacados{% else %}Todos los refrigerios{% endif %}</h2>
+    {% if query %}<a href="{% url 'eventos:catalog' %}{% if featured %}?vista=destacados{% endif %}">Limpiar búsqueda</a>{% endif %}
+  </div>
+  <div class="shop-grid">
+    {% for product in products %}
+      <article class="shop-product" id="producto-{{ product.pk }}">
+        {% if product.image %}<div class="shop-product-photo">{% image product.image width-720 alt=product.image_alt loading="lazy" %}</div>{% endif %}
+        <div class="shop-product-body">
+          <h3>{{ product.name }}</h3>
+          <p>{{ product.description }}</p>
+          <p class="shop-price">{% if product.price != None %}$ {{ product.price }} <span>COP por unidad</span>{% else %}Precio por definir{% endif %}</p>
+          <form action="{% url 'eventos:cart' %}" method="post" class="shop-product-form" data-cart-form>
+            {% csrf_token %}
+            <input type="hidden" name="product" value="{{ product.pk }}">
+            <input type="hidden" name="operation" value="add">
+            <div class="shop-quantity">
+              <label for="cantidad-{{ product.pk }}">Cantidad</label>
+              <div class="shop-stepper">
+                <button type="button" data-step="-1" aria-label="Reducir cantidad" hidden>−</button>
+                <input id="cantidad-{{ product.pk }}" name="quantity" type="number" min="1" max="999" value="1" inputmode="numeric" required>
+                <button type="button" data-step="1" aria-label="Aumentar cantidad" hidden>+</button>
+              </div>
+            </div>
+            <button type="submit" class="button button-dark">Agregar al carrito</button>
+            <p class="shop-feedback" role="status"></p>
+          </form>
+        </div>
+      </article>
+    {% empty %}
+      <p>{% if query or featured %}No hay refrigerios que coincidan con esta vista.{% else %}Por el momento no hay refrigerios disponibles.{% endif %}</p>
+    {% endfor %}
+  </div>
+{% endblock %}

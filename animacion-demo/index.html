@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f0e8">
+  <title>Kasa Victoria · Un detalle hecho con amor</title>
+  <style>
+    .intro-pending #page { visibility: hidden; }
+    .intro-pending #intro[hidden] { display: block !important; }
+    .intro-pending body { overflow: hidden; }
+  </style>
+  <script>
+    document.documentElement.classList.add('intro-pending');
+    window.kvIntroFallback = setTimeout(function () {
+      document.documentElement.classList.remove('intro-pending');
+      var overlay = document.getElementById('intro');
+      var page = document.getElementById('page');
+      if (overlay) overlay.hidden = true;
+      if (page) page.inert = false;
+      document.body.classList.remove('intro-active');
+    }, 10000);
+  </script>
+  <link rel="stylesheet" href="demo.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <!-- The loader is painted first; without JavaScript, the page is visible. -->
+  <div class="intro intro-compact is-playing" id="intro" hidden aria-hidden="true">
+    <span class="intro-corner">KASA VICTORIA</span>
+    <button class="skip-intro" id="skip" type="button" tabindex="-1">Saltar · Esc</button>
+    <div class="compact-loader" aria-hidden="true"><div class="compact-orbit"><i></i><i></i></div><span>KASA VICTORIA</span></div>
+    <div class="intro-center">
+      <svg class="gift" viewBox="0 0 320 260" fill="none" aria-hidden="true">
+        <ellipse class="gift-shadow" cx="160" cy="225" rx="77" ry="8" fill="currentColor" opacity=".08"/>
+        <g class="box-body" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
+          <path class="box-fill" d="M84 124 160 151 236 124V192L160 220 84 192Z"/>
+          <path class="draw-line" d="M84 124 160 151 236 124M160 151V220M84 124V192L160 220 236 192V124"/>
+          <path class="box-ribbon" d="m139 144 0 68m42-68v68" opacity=".3"/>
+        </g>
+        <g class="lid" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
+          <path fill="var(--cream)" d="m78 112 82-30 82 30v15l-82 30-82-30Z"/>
+          <path d="m78 112 82 30 82-30M160 142v15M137 91l82 30m-38-30-82 30"/>
+        </g>
+        <path class="heart" d="M160 94c-37-22-33-43-19-43 9 0 15 6 19 12 4-6 10-12 19-12 14 0 18 21-19 43Z" fill="currentColor"/>
+        <g class="sparkles" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M110 57v12m-6-6h12M210 71v10m-5-5h10M193 35v8m-4-4h8"/>
+        </g>
+      </svg>
+      <p class="intro-name">Kasa Victoria<span>REFRIGERIOS & EVENTOS</span></p>
+      <p class="intro-message">Pensado y empacado con amor.</p>
+    </div>
+    <div class="intro-bottom"><span>LOS PEQUEÑOS DETALLES LO CAMBIAN TODO</span><span class="progress"><i></i></span></div>
+  </div>
+
+  <main id="page">
+    <header class="header">
+      <a class="wordmark" href="../index.html">Kasa Victoria<span>REFRIGERIOS & EVENTOS</span></a>
+      <span class="prototype">EXPLORACIÓN DE MOVIMIENTO · 01</span>
+    </header>
+    <section class="demo-controls" aria-label="Vista previa de animaciones">
+      <div><span class="status-dot"></span><span id="status" role="status">Prototipo de animación de entrada</span></div>
+      <div class="version-buttons">
+        <button id="replay" type="button" hidden>Ver caja completa · 8 s <span aria-hidden="true">↻</span></button>
+        <button id="compact" type="button" hidden>Repetir carga inicial <span aria-hidden="true">↻</span></button>
+      </div>
+    </section>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">HECHO CON CARIÑO. COMPARTIDO CON ALEGRÍA.</p>
+        <h1 id="hero-title">Los detalles<br>que se sienten<br><em>como en kasa.</em></h1>
+        <p class="description">Sabores que reúnen, empaques que cuidan y pequeños gestos que hacen especial cada encuentro.</p>
+        <a class="cta" href="../index.html#refrigerios">Conoce nuestros refrigerios <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-visual">
+        <span class="image-label">PARA COMPARTIR ALGO BONITO</span>
+        <img src="../images/hero.png" width="1024" height="1024" alt="Presentación de alimentos y empaques de Kasa Victoria" fetchpriority="high">
+        <span class="image-note">Un encuentro. Mil detalles.</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{% load static wagtailimages_tags %}<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} | {{ shop_page.brand_name|default:"Kasa Victoria" }}</title>
+  <link rel="stylesheet" href="{% static 'eventos/eventos.css' %}">
+  {% block scripts %}{% endblock %}
+</head>
+<body>
+  <header class="shop-header">
+    <nav class="shell shop-nav" aria-label="Tienda">
+      <a class="shop-brand" href="/eventos/" aria-label="{{ shop_page.brand_name|default:'Kasa Victoria' }} · Eventos">
+        {% if shop_page.logo %}{% image shop_page.logo max-320x160 alt="" %}{% else %}{{ shop_page.brand_name|default:"Kasa Victoria" }}{% endif %}
+      </a>
+      <a class="shop-nav-link" href="{% url 'eventos:catalog' %}"{% if request.resolver_match.url_name == 'catalog' %} aria-current="page"{% endif %}>Refrigerios</a>
+      <a class="shop-cart-link" href="{% url 'eventos:cart' %}"{% if request.resolver_match.url_name == 'cart' %} aria-current="page"{% endif %}>
+        Carrito <span data-cart-count>{{ cart_count }}</span>
+      </a>
+    </nav>
+  </header>
+  {% block storefront %}{% endblock %}
+  <main class="section shell shop">
+    {% for message in messages %}<p role="status" class="form-note">{{ message }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{% extends "eventos/shop_base.html" %}
+{% block title %}Finalizar pedido{% endblock %}
+{% block content %}
+  <div class="checkout-heading">
+    <h1>Finalizar pedido</h1>
+    <p>Completa tus datos y elige una fecha si ya tienes una en mente.</p>
+  </div>
+  <div class="quote checkout-layout">
+    <form method="post">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {{ form.review.errors }}
+      {{ form.review }}
+      <div class="fields">
+        <div>{{ form.name.as_field_group }}</div>
+        <div>{{ form.email.as_field_group }}</div>
+        <div>{{ form.phone.as_field_group }}</div>
+        <div>{{ form.requested_date.as_field_group }}</div>
+      </div>
+      <p class="checkout-delivery-note">Después de confirmar el pago, te escribiremos por WhatsApp para acordar el método de envío o recogida.</p>
+      <button class="button button-dark" type="submit">Guardar pedido</button>
+    </form>
+    <section class="checkout-summary" aria-labelledby="checkout-summary-title">
+        <h2 id="checkout-summary-title">Resumen</h2>
+        <ul>
+          {% for product, quantity in items %}
+            <li>{{ quantity }} × {{ product.name }} · $ {{ product.price }} COP por unidad</li>
+          {% endfor %}
+        </ul>
+        <p class="shop-total">Total de productos: $ {{ total }} COP</p>
+        <a class="text-link" href="{% url 'eventos:cart' %}">Volver al carrito</a>
+    </section>
+  </div>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% load static wagtailimages_tags %}<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Tu cumpleaños | {{ brand_page.brand_name|default:"Kasa Victoria" }}</title>
+  <link rel="stylesheet" href="{% static 'eventos/eventos.css' %}">
+  <link rel="stylesheet" href="{% static 'eventos/birthday.css' %}">
+</head>
+<body class="birthday-page">
+  <main class="birthday-card">
+    <header class="birthday-intro">
+      {% if brand_page.logo %}
+        {% image brand_page.logo max-320x160 class="birthday-logo" alt=brand_page.brand_name %}
+      {% else %}
+        <p class="birthday-brand">{{ brand_page.brand_name|default:"Kasa Victoria" }}</p>
+      {% endif %}
+      {% if received %}
+        <h1>¡Gracias por compartirlo!</h1>
+        <p role="status">Guardamos tu cumpleaños.</p>
+      {% else %}
+        <h1>¿Cuándo cumples años?</h1>
+        <p>Déjanos tus datos para que recordemos la fecha de tu cumpleaños.</p>
+      {% endif %}
+    </header>
+    {% if not received %}
+      <form class="birthday-form" method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% if form.errors %}<p role="alert">Revisa los campos señalados e inténtalo de nuevo.</p>{% endif %}
+        <div>
+          {{ form.name.label_tag }}
+          {{ form.name }}
+          {{ form.name.errors }}
+        </div>
+        <div>
+          {{ form.phone.label_tag }}
+          {{ form.phone }}
+          {{ form.phone.errors }}
+        </div>
+        <fieldset>
+          <legend>Fecha de cumpleaños</legend>
+          <div class="birthday-date">
+            <div>
+              {{ form.day.label_tag }}
+              {{ form.day }}
+              {{ form.day.errors }}
+            </div>
+            <div>
+              {{ form.month.label_tag }}
+              {{ form.month }}
+              {{ form.month.errors }}
+            </div>
+          </div>
+        </fieldset>
+        <div class="birthday-consent">
+          <label for="{{ form.consent.id_for_label }}">{{ form.consent }} <span>{{ form.consent.label }}</span></label>
+          {{ form.consent.errors }}
+        </div>
+        <button class="button button-dark" type="submit">Guardar mi cumpleaños</button>
+      </form>
+    {% endif %}
+  </main>
+</body>
+</html>

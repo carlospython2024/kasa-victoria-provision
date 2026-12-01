@@ -1,0 +1,64 @@
+.birthday-page {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 4vw, 4rem);
+  background: var(--cream);
+}
+
+.birthday-card {
+  display: grid;
+  width: min(100%, 58rem);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--paper);
+}
+
+.birthday-intro, .birthday-form { padding: clamp(1.5rem, 5vw, 3.5rem); }
+.birthday-intro {
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+  background: var(--plum);
+  color: var(--paper);
+}
+.birthday-logo { width: auto; height: 4rem; object-fit: contain; object-position: left; }
+.birthday-brand { font-size: 1.15rem; font-weight: 800; }
+.birthday-intro h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); }
+.birthday-form { display: grid; gap: 1.15rem; }
+.birthday-form label, .birthday-form legend { display: block; font-weight: 700; }
+.birthday-form input:not([type="checkbox"]), .birthday-form select {
+  width: 100%;
+  min-height: 3rem;
+  margin-top: .25rem;
+  padding: .65rem .75rem;
+  border: 1px solid var(--muted);
+  border-radius: .5rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+}
+.birthday-form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.birthday-form legend { margin-bottom: .35rem; padding: 0; }
+.birthday-date { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: .75rem; }
+.birthday-date label, .birthday-consent label { font-size: .9rem; font-weight: 400; }
+.birthday-consent label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: .65rem;
+}
+.birthday-consent input[type="checkbox"] {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  min-height: 0;
+  margin: .15rem 0 0;
+  padding: 0;
+  accent-color: var(--plum);
+}
+.birthday-form .errorlist { margin: .3rem 0 0; padding-left: 1.25em; color: #932c43; font-size: .875rem; }
+
+@media (min-width: 46rem) {
+  .birthday-card:has(.birthday-form) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}

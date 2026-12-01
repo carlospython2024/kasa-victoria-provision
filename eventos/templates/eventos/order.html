@@ -1,0 +1,57 @@
+{% extends "eventos/shop_base.html" %}
+{% block title %}Pedido{% endblock %}
+{% block scripts %}{% if bold_button %}<script src="https://checkout.bold.co/library/boldPaymentButton.js"></script>{% endif %}{% endblock %}
+{% block content %}
+  <h1>Pedido registrado</h1>
+  <p>Referencia: {{ order.reference }}</p>
+  <p class="shop-total">$ {{ order.total }} COP · {{ order.get_payment_status_display }}</p>
+  {% if order.paid_at %}
+    {% if attempt %}<p>Pago de prueba aprobado y verificado en Bold.</p>{% endif %}
+  {% elif not bold_configured %}
+    <p>El pago en línea aún no está habilitado.</p>
+  {% elif not bold_payable %}
+    <p>El botón de Bold requiere un total de al menos $1.000 COP en pesos enteros.</p>
+  {% elif awaiting_bold %}
+    {% if bold_payment_link %}
+      <p>Usa los datos ficticios de Bold y verifica que el checkout muestre «Modo de pruebas».</p>
+      <a class="button button-dark" href="{{ bold_payment_link }}" target="_blank" rel="noopener">Abrir enlace de pago de prueba</a>
+    {% elif legacy_attempt %}
+      <p>Este pedido se inició con el botón anterior. Verifica su estado aquí o registra un pedido nuevo para probar el enlace.</p>
+    {% elif bold_button %}
+      <p>Usa los datos de prueba de Bold y comprueba que su pantalla muestre «Modo de pruebas».</p>
+      <script
+        data-bold-button
+        data-api-key="{{ bold_button.api_key }}"
+        data-order-id="{{ bold_button.reference }}"
+        data-amount="{{ bold_button.amount }}"
+        data-currency="{{ bold_button.currency }}"
+        data-integrity-signature="{{ bold_button.signature }}"
+        data-description="Pedido Kasa Victoria en modo de pruebas"
+        {% if bold_button.return_url %}data-redirection-url="{{ bold_button.return_url }}"{% endif %}
+      ></script>
+    {% endif %}
+    {% if attempt.method == 'link' and not attempt.link_id %}
+      {% if attempt.link_requested %}
+        <p>El enlace se solicitó, pero aún no tenemos su identificador. Revisa en Bold el intento {{ attempt.reference }} antes de repetir el pedido.</p>
+      {% else %}
+        <form method="post" action="{% url 'eventos:prepare_payment' order.reference %}">
+          {% csrf_token %}
+          <button class="button button-dark" type="submit">Generar enlace de pago de prueba</button>
+        </form>
+      {% endif %}
+    {% else %}
+    <p>Cuando termines en Bold, vuelve a este pedido para consultar el resultado.</p>
+    <form method="post" action="{% url 'eventos:verify_payment' order.reference attempt.reference %}">
+      {% csrf_token %}
+      <button class="button button-dark" type="submit">Verificar estado en Bold</button>
+    </form>
+    {% endif %}
+  {% else %}
+    {% if order.payment_status == 'rejected' %}<p>Bold rechazó el intento anterior. Puedes preparar un nuevo pago de prueba.</p>{% endif %}
+    <form method="post" action="{% url 'eventos:prepare_payment' order.reference %}">
+      {% csrf_token %}
+      <button class="button button-dark" type="submit">{% if bold_link_flow %}Generar enlace de pago de prueba{% else %}Preparar pago de prueba{% endif %}</button>
+    </form>
+  {% endif %}
+  <a class="text-link" href="{% url 'eventos:catalog' %}">Volver a refrigerios</a>
+{% endblock %}
