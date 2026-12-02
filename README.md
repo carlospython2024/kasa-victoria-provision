@@ -47,6 +47,25 @@ Con el número de prueba de Meta, añade y verifica el WhatsApp del administrado
 
 Para una prueba puntual puedes ejecutar `python manage.py test_order_whatsapp --interactive --send` y escribir los datos en la terminal. El token se lee de forma oculta. Los datos introducidos solo se usan para esa ejecución. El envío automático usa las variables de entorno del servidor.
 
+## Vista previa en Render y Neon
+
+1. Crea un proyecto Free en Neon en **AWS US East (Ohio)**. En **Connect**, copia la cadena directa de PostgreSQL con TLS. La base puede llamarse `kasavictoria` o usar la base predeterminada del proyecto.
+2. En la misma rama de Neon, crea el bucket privado `kasa-victoria-media` en **Object Storage → Buckets**. Crea una credencial S3 para esa rama con permisos `storage:read` y `storage:write`. Guarda el endpoint S3, la región, el identificador y el secreto de la credencial para el siguiente paso. Django genera URL firmadas para leer los archivos.
+3. Sube los archivos de configuración a GitHub. En Render, crea un **Blueprint** desde el repositorio. Selecciona el servicio Free que define `render.yaml` e introduce las variables que te pida Render.
+
+| Variable | Valor |
+| --- | --- |
+| `DATABASE_URL` | Cadena directa de PostgreSQL de Neon. |
+| `AWS_ENDPOINT_URL_S3` | Endpoint S3 de la rama de Neon. |
+| `AWS_REGION` | Región S3 de Neon, por ejemplo `us-east-2`. |
+| `AWS_ACCESS_KEY_ID` | ID de la credencial S3 de Neon. |
+| `AWS_SECRET_ACCESS_KEY` | Secreto de la credencial S3 de Neon. |
+| `BOLD_TEST_API_KEY` | Llave de identidad de **pruebas** del Botón de pagos de Bold. |
+
+En la primera puesta en marcha, Render aplica las migraciones e importa el contenido base del repositorio. La base de Neon empieza aparte de tu base local. Para entrar al administrador, agrega temporalmente `DJANGO_SUPERUSER_USERNAME` y `DJANGO_SUPERUSER_PASSWORD` en **Environment** del servicio. Guarda y despliega, verifica el acceso en `/admin/` y elimina ambas variables del servicio. La cuenta queda en Neon.
+
+Para verificar Bold, agrega en Wagtail un refrigerio activo con precio de al menos 1.000 COP, crea un pedido ficticio y abre su enlace. Comprueba la etiqueta **Modo de pruebas** en Bold. Completa el pago con los datos de prueba, vuelve a la tienda y pulsa **Verificar estado en Bold**. La vista previa toma su URL HTTPS de Render como URL de retorno.
+
 ## Registro de cumpleaños
 
 Comparte `/cumpleanos/` directamente por WhatsApp. En local está en <http://127.0.0.1:8000/cumpleanos/>. La página está fuera de la navegación y solicita a los buscadores que no la indexen. Cualquier persona que reciba el enlace puede abrirla. Los registros se gestionan desde **Cumpleaños** en Wagtail. El formulario guarda día y mes. El 29 de febrero genera avisos en años bisiestos.

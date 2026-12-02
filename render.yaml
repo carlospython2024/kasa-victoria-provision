@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: kasa-victoria-preview
+    runtime: python
+    plan: free
+    region: ohio
+    buildCommand: pip install -r requirements-render.txt && python manage.py collectstatic --noinput
+    startCommand: python manage.py migrate --noinput && python manage.py seed_eventos && python manage.py create_preview_admin && gunicorn kasa.wsgi:application --bind 0.0.0.0:$PORT --workers 1 --threads 2
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.14.10"
+      - key: DJANGO_SETTINGS_MODULE
+        value: kasa.render_settings
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: NEON_STORAGE_BUCKET
+        value: kasa-victoria-media
+      - key: AWS_ENDPOINT_URL_S3
+        sync: false
+      - key: AWS_REGION
+        sync: false
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+      - key: BOLD_TEST_ENABLED
+        value: "1"
+      - key: BOLD_TEST_FLOW
+        value: link
+      - key: BOLD_TEST_API_KEY
+        sync: false
